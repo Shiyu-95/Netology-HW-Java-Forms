@@ -2,19 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <meta content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+          name="viewport">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Тестовая форма Multipart</title>
 </head>
 <body>
-<form action="http://localhost:9999?value=get-value" method="post" enctype="multipart/form-data">
-    <input> <!-- without name - никуда не отправится -->
-    <input name="title">
-    <input name="value">
-    <input name="value"> <!-- специально два поля с одним name -->
-    <input type="file" name="image"> <!-- для отправки файлов -->
-    <button>Send</button>
+<h1>Тестовая форма для сервера (multipart/form-data)</h1>
+<form action="http://localhost:9999/upload?id=unique-upload-id" enctype="multipart/form-data" method="post">
+    <label for="title_input">Заголовок:</label><br>
+    <input id="title_input" name="title" type="text" value="Документ для загрузки"><br><br>
+
+    <label for="description_input">Описание:</label><br>
+    <textarea cols="50" id="description_input" name="description"
+              rows="4">Это тестовое описание для файла.</textarea><br><br>
+
+    <label for="tag_input1">Тег 1:</label><br>
+    <input id="tag_input1" name="tag" type="text" value="java"><br><br>
+
+    <label for="tag_input2">Тег 2:</label><br>
+    <input id="tag_input2" name="tag" type="text" value="server"><br><br>
+
+    <label for="image_file">Выберите файл:</label><br>
+    <input id="image_file" name="myFile" type="file"><br><br>
+
+    <button type="submit">Отправить multipart-запрос</button>
 </form>
+
+<br>
+<h2>Другие ссылки:</h2>
+<a href="http://localhost:9999/">Перейти на GET /</a><br>
+<a href="http://localhost:9999/messages?last=5&value=a">Перейти на GET /messages с QueryParams</a><br>
+<a href="http://localhost:9999/hello?name=World">Перейти на GET /hello с QueryParam</a>
 </body>
 </html>
